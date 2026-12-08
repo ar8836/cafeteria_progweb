@@ -11,3 +11,4 @@ media/
 .vscode/
 .idea/
 *.swp
+supabase/.temp/
