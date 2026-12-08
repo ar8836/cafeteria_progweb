@@ -1,45 +1,36 @@
 from django.db import models
 
+# 4 tablas planas e independientes: cada formulario guarda sus datos tal cual.
+# (Django siempre agrega una columna "id" automatica, pero no hay llaves foraneas
+# ni relaciones entre las tablas.)
+
+
+class Cliente(models.Model):
+    nombres = models.CharField(max_length=100)
+    apellidos = models.CharField(max_length=100)
+    telefono = models.CharField(max_length=10)
+    correo = models.EmailField()
+    direccion = models.CharField(max_length=200, blank=True)
+
 
 class Reservacion(models.Model):
-    nombre = models.CharField(max_length=100)
-    correo = models.EmailField()
-    telefono = models.CharField(max_length=10)
+    nombre_cliente = models.CharField(max_length=200)
     fecha = models.DateField()
     hora = models.TimeField()
     personas = models.PositiveSmallIntegerField()
-    comentarios = models.TextField(blank=True)
-    creada = models.DateTimeField(auto_now_add=True)
+    notas = models.TextField(blank=True)
 
-    def __str__(self):
-        return f"{self.nombre} - {self.fecha} {self.hora}"
+
+class Pago(models.Model):
+    titular = models.CharField(max_length=100)
+    numero_tarjeta = models.CharField(max_length=19)  # guardado enmascarado
+    expiracion = models.CharField(max_length=5)
+    monto = models.DecimalField(max_digits=8, decimal_places=2)
+    estado = models.CharField(max_length=20, default="Aprobado")
 
 
 class Pedido(models.Model):
-    # datos del usuario
-    nombre = models.CharField(max_length=100)
-    correo = models.EmailField()
-    telefono = models.CharField(max_length=10)
-    # datos de pago (solo guardamos los ultimos 4 digitos, nunca la tarjeta completa)
-    titular = models.CharField(max_length=100)
-    tarjeta_ultimos4 = models.CharField(max_length=4)
-    # datos del pedido
+    nombre_cliente = models.CharField(max_length=200)
+    detalle = models.TextField()  # un producto por linea
+    direccion_entrega = models.CharField(max_length=200)
     total = models.DecimalField(max_digits=8, decimal_places=2)
-    estado = models.CharField(max_length=20, default="Pagado")
-    creado = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"Pedido {self.id} - {self.nombre}"
-
-
-class ItemPedido(models.Model):
-    pedido = models.ForeignKey(Pedido, on_delete=models.CASCADE, related_name="items")
-    producto = models.CharField(max_length=100)
-    precio = models.DecimalField(max_digits=6, decimal_places=2)
-    cantidad = models.PositiveSmallIntegerField()
-
-    def subtotal(self):
-        return self.precio * self.cantidad
-
-    def __str__(self):
-        return f"{self.cantidad} x {self.producto}"

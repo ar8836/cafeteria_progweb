@@ -2,7 +2,7 @@ import json
 from django.shortcuts import render, redirect, get_object_or_404
 
 from .forms import ReservacionForm, PagoForm
-from .models import Reservacion, Pedido, ItemPedido
+from .models import Cliente, Reservacion, Pago, Pedido
 from .productos import PRODUCTOS, buscar_producto
 
 
@@ -18,8 +18,14 @@ def reservacion(request):
     if request.method == "POST":
         form = ReservacionForm(request.POST)
         if form.is_valid():
-            # guardamos en la base de datos (Supabase)
-            r = Reservacion.objects.create(**form.cleaned_data)
+            d = form.cleaned_data
+            # cada tabla recibe sus datos directo del formulario (Supabase)
+            Cliente.objects.create(nombres=d["nombres"], apellidos=d["apellidos"],
+                                   telefono=d["telefono"], correo=d["correo"])
+            r = Reservacion.objects.create(
+                nombre_cliente=d["nombres"] + " " + d["apellidos"],
+                fecha=d["fecha"], hora=d["hora"], personas=d["personas"], notas=d["notas"],
+            )
             return redirect("reservacion_ok", id=r.id)
         # si hay errores se vuelve a mostrar el formulario con lo que escribio el usuario
     else:
@@ -31,7 +37,7 @@ def reservacion_ok(request, id):
     r = get_object_or_404(Reservacion, id=id)
     return render(request, "resultado.html", {
         "titulo": "¡Reservación confirmada!",
-        "mensaje": f"Gracias {r.nombre}, tu mesa para {r.personas} persona(s) quedó guardada.",
+        "mensaje": f"Gracias {r.nombre_cliente}, tu mesa para {r.personas} persona(s) quedó guardada.",
         "detalles": [
             f"Folio: R-{r.id}",
             f"Fecha: {r.fecha.strftime('%d/%m/%Y')}",
@@ -74,16 +80,20 @@ def pago(request):
             errores_carrito = "Tu carrito está vacío. Agrega productos desde el menú."
         elif form.is_valid():
             d = form.cleaned_data
+            nombre = d["nombres"] + " " + d["apellidos"]
             total = sum(p["precio"] * c for p, c in items)
-            # simulamos el pago: si los datos tienen el formato correcto, se aprueba.
-            # OJO: solo guardamos los ultimos 4 digitos, no la tarjeta ni el CVV
-            pedido = Pedido.objects.create(
-                nombre=d["nombre"], correo=d["correo"], telefono=d["telefono"],
-                titular=d["titular"], tarjeta_ultimos4=d["tarjeta"][-4:], total=total,
-            )
-            for p, c in items:
-                ItemPedido.objects.create(pedido=pedido, producto=p["nombre"],
-                                          precio=p["precio"], cantidad=c)
+            lineas = [f"{c} x {p['nombre']} - ${p['precio'] * c}" for p, c in items]
+
+            # el pago es simulado: si los datos tienen buen formato se aprueba.
+            # El numero de tarjeta se guarda enmascarado y el CVV no se guarda.
+            Cliente.objects.create(nombres=d["nombres"], apellidos=d["apellidos"],
+                                   telefono=d["telefono"], correo=d["correo"],
+                                   direccion=d["direccion"])
+            Pago.objects.create(titular=d["titular"],
+                                numero_tarjeta="**** **** **** " + d["tarjeta"][-4:],
+                                expiracion=d["vencimiento"], monto=total, estado="Aprobado")
+            pedido = Pedido.objects.create(nombre_cliente=nombre, detalle="\n".join(lineas),
+                                           direccion_entrega=d["direccion"], total=total)
             return redirect("pedido_ok", id=pedido.id)
     else:
         form = PagoForm()
@@ -92,12 +102,12 @@ def pago(request):
 
 def pedido_ok(request, id):
     pedido = get_object_or_404(Pedido, id=id)
-    detalles = [f"{i.cantidad} x {i.producto} - ${i.subtotal()}" for i in pedido.items.all()]
+    detalles = pedido.detalle.split("\n")
     detalles.append(f"Total pagado: ${pedido.total}")
-    detalles.append(f"Tarjeta terminación {pedido.tarjeta_ultimos4}")
+    detalles.append(f"Entrega en: {pedido.direccion_entrega}")
     return render(request, "resultado.html", {
         "titulo": "¡Pago exitoso!",
-        "mensaje": f"Gracias {pedido.nombre}, tu pedido #{pedido.id} ya se está preparando.",
+        "mensaje": f"Gracias {pedido.nombre_cliente}, tu pedido #{pedido.id} ya se está preparando.",
         "detalles": detalles,
         "vaciar_carrito": True,
     })

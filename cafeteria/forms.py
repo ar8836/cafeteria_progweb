@@ -3,13 +3,14 @@ from django import forms
 
 
 class ReservacionForm(forms.Form):
-    nombre = forms.CharField(max_length=100, label="Nombre completo")
-    correo = forms.EmailField(label="Correo electrónico")
+    nombres = forms.CharField(max_length=100, label="Nombre(s)")
+    apellidos = forms.CharField(max_length=100, label="Apellidos")
     telefono = forms.CharField(max_length=10, label="Teléfono (10 dígitos)")
+    correo = forms.EmailField(label="Correo electrónico")
     fecha = forms.DateField(label="Fecha", widget=forms.DateInput(attrs={"type": "date"}))
     hora = forms.TimeField(label="Hora", widget=forms.TimeInput(attrs={"type": "time"}))
     personas = forms.IntegerField(min_value=1, max_value=10, label="Número de personas")
-    comentarios = forms.CharField(required=False, label="Comentarios (opcional)",
+    notas = forms.CharField(required=False, label="Notas adicionales (opcional)",
                                   widget=forms.Textarea(attrs={"rows": 3}))
 
     def clean_telefono(self):
@@ -33,9 +34,11 @@ class ReservacionForm(forms.Form):
 
 
 class PagoForm(forms.Form):
-    nombre = forms.CharField(max_length=100, label="Nombre completo")
-    correo = forms.EmailField(label="Correo electrónico")
+    nombres = forms.CharField(max_length=100, label="Nombre(s)")
+    apellidos = forms.CharField(max_length=100, label="Apellidos")
     telefono = forms.CharField(max_length=10, label="Teléfono (10 dígitos)")
+    correo = forms.EmailField(label="Correo electrónico")
+    direccion = forms.CharField(max_length=200, label="Dirección de entrega")
     titular = forms.CharField(max_length=100, label="Nombre del titular de la tarjeta")
     tarjeta = forms.CharField(label="Número de tarjeta (16 dígitos)")
     vencimiento = forms.CharField(label="Vencimiento (MM/AA)", max_length=5)
