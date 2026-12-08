@@ -1,0 +1,35 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block titulo %}Menú · Los SixSeven{% endblock %}
+
+{% block contenido %}
+<section class="seccion seccion-oscura">
+    <h1 class="titulo-seccion claro">N u e v o s &nbsp; S a b o r e s</h1>
+    <p class="centrado claro">Elige tus productos y se agregan al carrito.</p>
+
+    <div class="rejilla">
+        {% for p in productos %}
+        <div class="producto">
+            {% if "http" in p.imagen %}
+                <img src="{{ p.imagen }}" alt="{{ p.nombre }}">
+            {% else %}
+                <img src="{% static p.imagen %}" alt="{{ p.nombre }}" class="img-contenida">
+            {% endif %}
+            <h3>{{ p.nombre }}</h3>
+            <p class="precio">${{ p.precio }}</p>
+            <p><b>Ingredientes:</b></p>
+            <ul>
+                {% for ing in p.ingredientes %}
+                <li>{{ ing }}</li>
+                {% endfor %}
+            </ul>
+            <button class="boton" data-id="{{ p.id }}" data-nombre="{{ p.nombre }}" data-precio="{{ p.precio }}"
+                    onclick="agregarDesdeBoton(this)">Agregar al carrito</button>
+        </div>
+        {% endfor %}
+    </div>
+
+    <p class="centrado"><a href="{% url 'pedidos' %}" class="boton boton-claro">Ver mi carrito</a></p>
+</section>
+{% endblock %}

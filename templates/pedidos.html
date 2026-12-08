@@ -1,0 +1,43 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block titulo %}Mi pedido · Los SixSeven{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <h1 class="titulo-seccion">Mi carrito</h1>
+
+    <!-- carrito.js llena esta parte con los productos guardados -->
+    <p id="carrito-vacio" class="centrado" style="display:none;">
+        Tu carrito está vacío. <a href="{% url 'menu' %}">Ir al menú</a>
+    </p>
+
+    <table class="tabla" id="tabla-carrito">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="lista-carrito"></tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3"><b>Total</b></td>
+                <td colspan="2"><b>$<span id="total-carrito">0</span></b></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <p class="centrado">
+        <a href="{% url 'menu' %}" class="boton boton-claro">Seguir comprando</a>
+        <a href="{% url 'pago' %}" class="boton" id="boton-confirmar">Confirmar compra</a>
+    </p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>dibujarCarrito();</script>
+{% endblock %}

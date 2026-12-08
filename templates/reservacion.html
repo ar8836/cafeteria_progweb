@@ -1,0 +1,31 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block titulo %}Reservar mesa · Los SixSeven{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <h1 class="titulo-seccion">Reservación de mesa</h1>
+    <p class="centrado">Llena tus datos y te guardamos tu lugar.</p>
+
+    <form method="post" class="formulario">
+        {% csrf_token %}
+
+        {% for campo in form %}
+        <div class="campo">
+            <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+            {{ campo }}
+            {% for error in campo.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="boton">Reservar</button>
+    </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/reservacion.js' %}"></script>
+{% endblock %}

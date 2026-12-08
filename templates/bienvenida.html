@@ -1,0 +1,41 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block titulo %}Bienvenido · Los SixSeven{% endblock %}
+
+{% block contenido %}
+<section class="portada">
+    <div class="portada-texto">
+        <h2 class="script">Welcome</h2>
+        <h1 class="script grande">Order Coffee</h1>
+        <p>Café, bebidas frías y sabores nuevos hechos al momento. Pide desde aquí o reserva tu mesa.</p>
+        <a href="{% url 'menu' %}" class="boton">Ver menú</a>
+        <a href="{% url 'reservacion' %}" class="boton boton-claro">Reservar mesa</a>
+    </div>
+    <div class="portada-imagenes">
+        <img src="{% static 'img/citrus.png' %}" alt="Citrus Americano">
+        <img src="{% static 'img/latte_helado.png' %}" alt="Latte helado">
+    </div>
+</section>
+
+<section class="seccion">
+    <h2 class="titulo-seccion">¿Qué quieres hacer hoy?</h2>
+    <div class="tarjetas">
+        <div class="tarjeta">
+            <h3>Pedir para llevar</h3>
+            <p>Elige tus bebidas del menú, agrégalas al carrito y paga en línea.</p>
+            <a href="{% url 'menu' %}" class="boton">Ir al menú</a>
+        </div>
+        <div class="tarjeta">
+            <h3>Reservar una mesa</h3>
+            <p>Llena el formulario con tu fecha y hora y te guardamos tu lugar.</p>
+            <a href="{% url 'reservacion' %}" class="boton">Reservar</a>
+        </div>
+        <div class="tarjeta">
+            <h3>Nuevos sabores</h3>
+            <p>Citrus Americano, Strawberry Coffee Latte, Brown Sugar Milk Tea y Coconut Latte.</p>
+            <a href="{% url 'menu' %}" class="boton">Conócelos</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import Reservacion, Pedido, ItemPedido
 
-# Register your models here.
+admin.site.register(Reservacion)
+admin.site.register(Pedido)
+admin.site.register(ItemPedido)

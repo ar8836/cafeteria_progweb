@@ -1,0 +1,43 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block titulo %}Pago · Los SixSeven{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <h1 class="titulo-seccion">Datos de pago</h1>
+    <p class="centrado">Total a pagar: <b>$<span id="total-pago">0</span></b></p>
+
+    <p class="centrado aviso">Esta página es un proyecto escolar: el pago es simulado, no uses tu tarjeta real.</p>
+
+    {% if errores_carrito %}
+        <p class="error centrado">{{ errores_carrito }}</p>
+    {% endif %}
+
+    <form method="post" class="formulario" id="form-pago">
+        {% csrf_token %}
+        <!-- aqui pago.js pone el carrito antes de enviar -->
+        <input type="hidden" name="carrito" id="carrito-json">
+
+        <h3>Tus datos</h3>
+        {% for campo in form %}
+            {% if campo.name == "titular" %}<h3>Datos de la tarjeta</h3>{% endif %}
+            <div class="campo">
+                <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+                {{ campo }}
+                {% for error in campo.errors %}
+                    <span class="error">{{ error }}</span>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <p class="error" id="error-js"></p>
+        <button type="submit" class="boton">Pagar</button>
+        <a href="{% url 'pedidos' %}" class="boton boton-claro">Regresar al carrito</a>
+    </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/pago.js' %}"></script>
+{% endblock %}

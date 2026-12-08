@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Cafetería Los SixSeven{% endblock %}</title>
+
+    <!-- fuentes (las mismas de la pagina de referencia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=DM+Serif+Text&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+<!-- BARRA DE NAVEGACION (se repite en todas las paginas) -->
+<header class="barra">
+    <a href="{% url 'bienvenida' %}" class="logo">Los SixSeven</a>
+    <nav>
+        <a href="{% url 'bienvenida' %}">Inicio</a>
+        <a href="{% url 'menu' %}">Menú</a>
+        <a href="{% url 'reservacion' %}">Reservar mesa</a>
+        <a href="{% url 'pedidos' %}">Carrito (<span id="contador">0</span>)</a>
+    </nav>
+</header>
+
+<main>
+    {% block contenido %}{% endblock %}
+</main>
+
+<footer class="pie">
+    <p>Cafetería Los SixSeven · Horario: todos los días de 8:00 a 21:00</p>
+    <p>Proyecto de Programación Web</p>
+</footer>
+
+<script src="{% static 'js/carrito.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

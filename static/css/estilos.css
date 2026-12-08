@@ -1,0 +1,330 @@
+/* Colores de la cafeteria */
+:root {
+    --cafe-oscuro: #42250C;
+    --cafe-medio: #4C382E;
+    --rosa: #99676B;
+    --durazno: #FFD6BD;
+    --crema: #FFF5EE;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito", sans-serif;
+    background-color: var(--crema);
+    color: var(--cafe-oscuro);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--rosa);
+}
+
+/* ---------- barra de navegacion ---------- */
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 40px;
+    background-color: var(--durazno);
+}
+
+.barra .logo {
+    font-family: "Tangerine", serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--cafe-oscuro);
+    text-decoration: none;
+}
+
+.barra nav a {
+    margin-left: 20px;
+    color: var(--cafe-oscuro);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.barra nav a:hover {
+    color: var(--rosa);
+}
+
+/* ---------- portada ---------- */
+.portada {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 50px 40px;
+    background-color: var(--cafe-medio);
+    color: white;
+}
+
+.portada-texto {
+    max-width: 480px;
+}
+
+.portada-imagenes img {
+    height: 320px;
+    background-color: white;
+    border-radius: 12px;
+    padding: 10px;
+    margin: 0 8px;
+}
+
+.script {
+    font-family: "Tangerine", serif;
+    margin: 0;
+}
+
+.portada .script {
+    color: var(--durazno);
+    font-size: 60px;
+}
+
+.script.grande {
+    font-size: 70px;
+}
+
+/* ---------- secciones ---------- */
+.seccion {
+    padding: 40px;
+}
+
+.seccion-oscura {
+    background-color: var(--cafe-medio);
+}
+
+.titulo-seccion {
+    font-family: "DM Serif Text", serif;
+    text-align: center;
+    margin-top: 0;
+}
+
+.claro {
+    color: white;
+}
+
+.centrado {
+    text-align: center;
+}
+
+/* ---------- botones ---------- */
+.boton {
+    display: inline-block;
+    background-color: var(--cafe-oscuro);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 4px;
+}
+
+.boton:hover {
+    background-color: var(--rosa);
+}
+
+.boton-claro {
+    background-color: var(--durazno);
+    color: var(--cafe-oscuro);
+    border: 1px solid var(--cafe-oscuro);
+}
+
+.boton-claro:hover {
+    color: white;
+}
+
+.boton-chico {
+    padding: 4px 10px;
+    font-size: 14px;
+}
+
+/* ---------- tarjetas de bienvenida ---------- */
+.tarjetas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tarjeta {
+    background-color: var(--durazno);
+    border-radius: 10px;
+    padding: 20px;
+    width: 280px;
+    text-align: center;
+}
+
+/* ---------- menu ---------- */
+.rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.producto {
+    background-color: var(--durazno);
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.producto img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: white;
+}
+
+.producto img.img-contenida {
+    object-fit: contain;
+    background-color: white;
+}
+
+.producto h3 {
+    margin: 10px 0 0 0;
+}
+
+.producto ul {
+    margin: 0 0 15px 0;
+    padding-left: 20px;
+    flex: 1;
+}
+
+.precio {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--rosa);
+    margin: 4px 0 8px 0;
+}
+
+/* ---------- formularios ---------- */
+.formulario {
+    max-width: 520px;
+    margin: 25px auto;
+    background-color: var(--durazno);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.campo {
+    margin-bottom: 14px;
+}
+
+.campo label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--cafe-medio);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.error {
+    display: block;
+    color: #B00020;
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+.aviso {
+    font-size: 14px;
+    color: var(--rosa);
+}
+
+/* ---------- tabla del carrito ---------- */
+.tabla {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: var(--durazno);
+}
+
+.tabla th,
+.tabla td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+}
+
+.tabla th {
+    background-color: var(--cafe-medio);
+    color: white;
+}
+
+/* ---------- resultado ---------- */
+.resultado {
+    max-width: 520px;
+    margin: 0 auto;
+    background-color: var(--durazno);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.resultado ul {
+    text-align: left;
+    display: inline-block;
+}
+
+/* ---------- pie de pagina ---------- */
+.pie {
+    background-color: var(--cafe-oscuro);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.pie p {
+    margin: 3px;
+}
+
+/* ---------- pantallas chicas ---------- */
+@media (max-width: 600px) {
+    .barra {
+        padding: 12px 15px;
+    }
+    .barra nav a {
+        margin: 0 10px 0 0;
+    }
+    .seccion {
+        padding: 25px 15px;
+    }
+    .portada-imagenes img {
+        height: 220px;
+    }
+    .tabla th,
+    .tabla td {
+        padding: 5px;
+        font-size: 14px;
+    }
+}
